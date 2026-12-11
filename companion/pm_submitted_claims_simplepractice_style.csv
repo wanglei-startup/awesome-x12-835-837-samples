@@ -1,0 +1,5 @@
+Date of Service,Submitted Date,Client,Insurance,Billing Code,Modifier,Billed Amount,Claim ID
+11/01/2026,11/02/2026,"Sample, Avery",Northwind Health Plan,99214,,180.00,SM01001
+11/04/2026,11/05/2026,"Dummyfield, Riley",BlueHarbor PPO,99215,,240.00,SM04001
+10/10/2026,10/12/2026,"Sample, Avery",Northwind Health Plan,90837,,200.00,GHOST01
+10/12/2026,10/14/2026,"Placehold, Drew",BlueHarbor PPO,99214,,180.00,GHOST02

@@ -1,0 +1,246 @@
+{
+  "generatedAt": "2026-12-11",
+  "count": 24,
+  "samples": [
+    {
+      "path": "835/01_clean_commercial_ach.835",
+      "category": "835",
+      "scenario": "Clean commercial ACH payment (balanced to the penny)",
+      "version": "005010X221A1",
+      "bpr02": "$277.70",
+      "sumClp04": "$277.70",
+      "sumPlb": "$0.00",
+      "balanced": true,
+      "expectedNotes": "3 paid claims, 0 PLB, BPR02 = ΣCLP04"
+    },
+    {
+      "path": "835/02_medicare_sequestration_co253.835",
+      "category": "835",
+      "scenario": "Medicare Part B with 20% PR-2 coinsurance & 2% CO-253 sequestration",
+      "version": "005010X221A1",
+      "bpr02": "$100.56",
+      "sumClp04": "$100.56",
+      "sumPlb": "$0.00",
+      "balanced": true,
+      "expectedNotes": "CO-253 must NOT be flagged as an underpayment"
+    },
+    {
+      "path": "835/03_algorithmic_downcoding_99214_to_99213_svc06.835",
+      "category": "835",
+      "scenario": "Algorithmic E/M downcoding (99214 → 99213 via SVC06 + CARC 186 + N22)",
+      "version": "005010X221A1",
+      "bpr02": "$62.00",
+      "sumClp04": "$62.00",
+      "sumPlb": "$0.00",
+      "balanced": true,
+      "expectedNotes": "Marked Paid (CLP02=1); bypasses standard denial queues"
+    },
+    {
+      "path": "835/04_silent_downcoding_837_only_99215_to_99214.835",
+      "category": "835",
+      "scenario": "Silent downcoding without SVC06 (99215 billed in 837P, paid as 99214)",
+      "version": "005010X221A1",
+      "bpr02": "$98.00",
+      "sumClp04": "$98.00",
+      "sumPlb": "$0.00",
+      "balanced": true,
+      "expectedNotes": "Only detectable by comparing against 837/01_submitted_claims_837P.837"
+    },
+    {
+      "path": "835/05_psychotherapy_downcoding_90837_to_90834.835",
+      "category": "835",
+      "scenario": "Behavioral health downcoding (90837 60-min → 90834 45-min)",
+      "version": "005010X221A1",
+      "bpr02": "$78.00",
+      "sumClp04": "$78.00",
+      "sumPlb": "$0.00",
+      "balanced": true,
+      "expectedNotes": "SVC06=HC:90837, SVC01=HC:90834, CARC 186"
+    },
+    {
+      "path": "835/06_co45_full_line_zero_pay.835",
+      "category": "835",
+      "scenario": "Full-line CO-45 contractual write-off with $0.00 paid",
+      "version": "005010X221A1",
+      "bpr02": "$0.00",
+      "sumClp04": "$0.00",
+      "sumPlb": "$0.00",
+      "balanced": true,
+      "expectedNotes": "Fee-schedule load / credentialing error disguised as CO-45"
+    },
+    {
+      "path": "835/07_silent_underpayment_statistical_outlier.835",
+      "category": "835",
+      "scenario": "Zero-config statistical underpayment (8 baseline lines at $142.50 + 2 low outliers)",
+      "version": "005010X221A1",
+      "bpr02": "$1079.50",
+      "sumClp04": "$1079.50",
+      "sumPlb": "$0.00",
+      "balanced": true,
+      "expectedNotes": "Flags $121.00 and $118.50 allowed as silent underpayments (>3% & >=$5 below $142.50 mode)"
+    },
+    {
+      "path": "835/08_plb_takeback_missing_fcn_and_wo.835",
+      "category": "835",
+      "scenario": "PLB takebacks: traced PLB*WO ($45.60) + untraceable PLB*FB ($25.00 missing FCN)",
+      "version": "005010X221A1",
+      "bpr02": "$154.40",
+      "sumClp04": "$225.00",
+      "sumPlb": "$70.60",
+      "balanced": true,
+      "expectedNotes": "BPR02 = ΣCLP04 - $70.60; flags PLB*FB with no claim reference"
+    },
+    {
+      "path": "835/09_plb_past_lookback_window_dispute.835",
+      "category": "835",
+      "scenario": "PLB*WO recoupment exceeding 12-month contractual lookback window",
+      "version": "005010X221A1",
+      "bpr02": "$34.00",
+      "sumClp04": "$98.00",
+      "sumPlb": "$64.00",
+      "balanced": true,
+      "expectedNotes": "Fiscal period 2024-12-31 (>365d before 2026-11-26 payment) triggers lookback dispute alert"
+    },
+    {
+      "path": "835/10_plb_interest_l6_and_negative_credit.835",
+      "category": "835",
+      "scenario": "Negative PLB*L6 prompt-pay interest increasing BPR02 above ΣCLP04",
+      "version": "005010X221A1",
+      "bpr02": "$110.40",
+      "sumClp04": "$98.00",
+      "sumPlb": "$-12.40",
+      "balanced": true,
+      "expectedNotes": "Tests PLB sign inversion: PLB -$12.40 increases deposit by +$12.40"
+    },
+    {
+      "path": "835/11_reversal_and_reissue_clp02_22.835",
+      "category": "835",
+      "scenario": "Claim reversal (CLP02=22 negative) paired with corrected reissue (CLP02=1)",
+      "version": "005010X221A1",
+      "bpr02": "$14.00",
+      "sumClp04": "$14.00",
+      "sumPlb": "$0.00",
+      "balanced": true,
+      "expectedNotes": "Net claim payment across reversal + reissue equals +$14.00"
+    },
+    {
+      "path": "835/12_cob_forwarded_secondary_clp02_19_nm1_tt.835",
+      "category": "835",
+      "scenario": "COB forwarded to secondary insurer (CLP02=19 + NM1*TT + MA18)",
+      "version": "005010X221A1",
+      "bpr02": "$100.56",
+      "sumClp04": "$100.56",
+      "sumPlb": "$0.00",
+      "balanced": true,
+      "expectedNotes": "Routes to Secondary / COB follow-up queue with crossover carrier name"
+    },
+    {
+      "path": "835/13_denials_co16_n290_m76_ma130.835",
+      "category": "835",
+      "scenario": "Fix & rebill denials (CO-16 with N290, M76, MA130)",
+      "version": "005010X221A1",
+      "bpr02": "$0.00",
+      "sumClp04": "$0.00",
+      "sumPlb": "$0.00",
+      "balanced": true,
+      "expectedNotes": "CAQH CORE Scenario 1 — unprocessable claims requiring corrected submission"
+    },
+    {
+      "path": "835/14_denials_co197_co50_co97_co151.835",
+      "category": "835",
+      "scenario": "Appealable clinical/auth/bundling/frequency denials (CO-197, CO-50, CO-97, CO-151)",
+      "version": "005010X221A1",
+      "bpr02": "$110.00",
+      "sumClp04": "$110.00",
+      "sumPlb": "$0.00",
+      "balanced": true,
+      "expectedNotes": "Covers CAQH CORE Scenarios 3 & 4 + partial denial (CO-151 + N640)"
+    },
+    {
+      "path": "835/15_denial_co29_timely_filing.835",
+      "category": "835",
+      "scenario": "Timely filing denial (CO-29)",
+      "version": "005010X221A1",
+      "bpr02": "$0.00",
+      "sumClp04": "$0.00",
+      "sumPlb": "$0.00",
+      "balanced": true,
+      "expectedNotes": "Requires 999/277CA acceptance proof to appeal; ranked lower than clinical/downcoding appeals"
+    },
+    {
+      "path": "835/16_envelope_defect_se01_off_by_one.835",
+      "category": "835",
+      "scenario": "Non-blocking envelope defect: SE01 segment count off by +1",
+      "version": "005010X221A1",
+      "bpr02": "$72.44",
+      "sumClp04": "$72.44",
+      "sumPlb": "$0.00",
+      "balanced": true,
+      "expectedNotes": "Tests tolerant reconciliation: emits SE01_COUNT warning while still tying out BPR02 to the penny"
+    },
+    {
+      "path": "835/17_envelope_defect_missing_bpr_bank_fields.835",
+      "category": "835",
+      "scenario": "Non-blocking envelope defect: ACH missing optional BPR12–BPR15 bank fields",
+      "version": "005010X221A1",
+      "bpr02": "$78.00",
+      "sumClp04": "$78.00",
+      "sumPlb": "$0.00",
+      "balanced": true,
+      "expectedNotes": "Emits BPR_BANK_MISSING warning without blocking tie-out"
+    },
+    {
+      "path": "835/18_multi_st_batch_and_out_of_balance_test.835",
+      "category": "835",
+      "scenario": "Multi-ST batch (ST 0001 balanced + ST 0002 intentionally $10.00 out of balance)",
+      "version": "005010X221A1",
+      "bpr02": "$150.00",
+      "sumClp04": "$160.00",
+      "sumPlb": "$0.00",
+      "balanced": false,
+      "expectedNotes": "Negative test for verifying parser detects BPR02 != ΣCLP04 - ΣPLB"
+    },
+    {
+      "path": "837/01_submitted_claims_837P.837",
+      "category": "837",
+      "scenario": "Professional 837P batch (matches 835/01 & 835/04 + 4 unpaid Ghost A/R claims)",
+      "version": "005010X222A1",
+      "expectedNotes": "Exposes silent 99215→99214 downcode in 835/04 and surfaces 4 Ghost A/R claims (1 expired)"
+    },
+    {
+      "path": "837/02_institutional_837I.837",
+      "category": "837",
+      "scenario": "Institutional 837I replacement claim (SV2 revenue codes 0450/0250 + REF*F8)",
+      "version": "005010X223A2",
+      "expectedNotes": "Tests institutional bill type 137, DTP*434 statement span, and REF*F8 original ICN"
+    },
+    {
+      "path": "837/03_dental_837D.837",
+      "category": "837",
+      "scenario": "Dental 837D claim (SV3 CDT codes D2740/D1110 + TOO tooth #14)",
+      "version": "005010X224A2",
+      "expectedNotes": "Tests dental CDT parsing and tooth designation segments"
+    },
+    {
+      "path": "companion/pm_submitted_claims_simplepractice_style.csv",
+      "category": "companion",
+      "scenario": "Practice Management submitted-claims CSV (SimplePractice-style headers)",
+      "version": "CSV",
+      "expectedNotes": "Tests PM CSV ↔ 835 reconciliation for clinics without raw 837 files"
+    },
+    {
+      "path": "companion/bank_deposits_statement.csv",
+      "category": "companion",
+      "scenario": "Bank statement CSV matching 3 EFTs by TRN02/BPR02 + 1 orphan bank deposit",
+      "version": "CSV",
+      "expectedNotes": "Matches 835/01, 835/02, and 835/08; surfaces 1 unmatched $412.50 deposit"
+    },
+    {
+      "path": "companion/bank_deposits_sample.bai2",
+      "category": "companion",
+      "scenario": "Standard BAI2 bank file (01/02/03/16/49/98/99) matching 3 EFTs by TRN02",
+      "version": "BAI2",
+      "expectedNotes": "Tests BAI2 record 16 credit parsing and TRN02 trace matching"
+    }
+  ]
+}
